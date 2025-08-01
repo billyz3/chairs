@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tipos de Cadeiras</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="https://placehold.co/32x32/000000/FFFFFF?text=SL" type="image/x-icon">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #3b3b3b; /* Cor de fundo escura, mais neutra para cadeiras */
+            color: #ffffff;
+        }
+        .bg-gradient-blue {
+            background: linear-gradient(180deg, rgba(74, 144, 226, 0.432) 0%, rgba(20, 30, 48, 0.8) 100%); /* Gradiente azul para cadeiras */
+        }
+        .card-plan {
+            background-color: #1a1a1a;
+            border-radius: 0.75rem;
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-plan:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        .btn-primary {
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .btn-primary:hover {
+            background-color: #2c5282; /* Azul mais escuro no hover */
+            transform: translateY(-2px);
+        }
+        .feature-check {
+            color: #4CAF50; /* Verde para itens de lista */
+            margin-right: 0.5rem;
+        }
+        .table-header {
+            background-color: #2a2a2a;
+        }
+        .table-cell {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .table-cell:last-child {
+            border-right: none;
+        }
+        .comparison-table td, .comparison-table th {
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            vertical-align: top;
+        }
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+        /* Estilos para as imagens das cadeiras */
+        .chair-image {
+            width: 100%; /* ou um tamanho fixo, como 150px */
+            height: 200px; /* ou um tamanho fixo */
+            object-fit: contain; /* Para garantir que a imagem inteira seja visível */
+            margin-bottom: 1.5rem;
+            border-radius: 0.5rem;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-black bg-opacity-70 fixed top-0 left-0 w-full z-50 shadow-md">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-white text-2xl font-bold rounded-md">
+                <img src="https://placehold.co/40x40/0A2F50/FFFFFF?text=CHAIR" alt="Logo Cadeiras" class="h-10 rounded-md">
+            </a>
+
+            <div class="hidden md:flex space-x-6">
+                <a href="index.html#modelos" class="text-gray-300 hover:text-white transition duration-300 rounded-md p-2">Modelos</a>
+                <a href="#planos" class="text-gray-300 hover:text-white transition duration-300 rounded-md p-2">Preços</a>
+                <a href="#suporte" class="text-gray-300 hover:text-white transition duration-300 rounded-md p-2">Suporte</a>
+                <a href="#contato" class="text-gray-300 hover:text-white transition duration-300 rounded-md p-2">Contato</a>
+                <a href="checkout-cadeiras.html" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-full shadow-lg transition duration-300 btn-primary">
+                    Pedir Agora
+                </a>
+            </div>
+
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-white focus:outline-none">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+
+        <div id="mobile-menu" class="md:hidden bg-black bg-opacity-90 py-4 hidden rounded-md">
+            <a href="index.html#modelos" class="block text-gray-300 hover:text-white px-4 py-2 text-center rounded-md">Modelos</a>
+            <a href="#planos" class="block text-gray-300 hover:text-white px-4 py-2 text-center rounded-md">Preços</a>
+            <a href="#suporte" class="block text-gray-300 hover:text-white px-4 py-2 text-center rounded-md">Suporte</a>
+            <a href="#contato" class="block text-gray-300 hover:text-white px-4 py-2 text-center rounded-md">Contato</a>
+            <div class="text-center mt-4">
+                <a href="checkout-cadeiras.html" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-full shadow-lg transition duration-300 btn-primary">
+                    Pedir Agora
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="relative py-24 md:py-32 bg-cover bg-center text-center" style="background-image: url('https://placehold.co/1920x800/2A4E6C/FFFFFF/png?text=Cadeiras%20Confort%C3%A1veis');">
+        <div class="absolute inset-0 bg-black opacity-60"></div>
+        <div class="relative z-10 container mx-auto px-4">
+            <h1 class="text-5xl md:text-6xl font-extrabold leading-tight mb-4">Encontre a Cadeira Perfeita para Você</h1>
+            <p class="text-xl md:text-2xl text-gray-200 mb-8">Conforto e ergonomia para todos os ambientes.</p>
+        </div>
+    </section>
+
+    <section id="planos" class="py-16 md:py-24 bg-gray-900">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12">Nossos Modelos de Cadeiras</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12">
+                <div class="card-plan text-center">
+                    <h3 class="text-3xl font-bold mb-4">Cadeira Essencial</h3>
+                    <img src="https://placehold.co/300x200/4A90E2/FFFFFF/png?text=Cadeira+Essencial" alt="Cadeira Essencial" class="chair-image mx-auto">
+                    <p class="text-gray-400 mb-6">A base do conforto, ideal para uso diário em qualquer ambiente.</p>
+                    <div class="text-5xl font-extrabold text-white mb-4">R$ 300,00</div>
+                    <p class="text-gray-300 mb-8">Simples, robusta e confortável. Perfeita para quem busca praticidade.</p>
+                    <a href="checkout-cadeiras.html" class="w-full inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transition duration-300 btn-primary">
+                        Comprar Agora
+                    </a>
+                </div>
+                <div class="card-plan text-center">
+                    <h3 class="text-3xl font-bold mb-4">Cadeira ErgoMax</h3>
+                    <img src="https://placehold.co/300x200/6C5CE7/FFFFFF/png?text=Cadeira+ErgoMax" alt="Cadeira ErgoMax" class="chair-image mx-auto">
+                    <p class="text-gray-400 mb-6">Design ergonômico avançado para longas horas de uso sem fadiga.</p>
+                    <div class="text-5xl font-extrabold text-white mb-4">R$ 600,00</div>
+                    <p class="text-gray-300 mb-8">Apoio lombar ajustável, apoio de braços 4D e encosto respirável. O máximo em ergonomia.</p>
+                    <a href="checkout-cadeiras.html" class="w-full inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transition duration-300 btn-primary">
+                        Comprar Agora
+                    </a>
+                </div>
+
+                <div class="card-plan text-center">
+                    <h3 class="text-3xl font-bold mb-4">Cadeira Executiva Premium</h3>
+                    <img src="https://placehold.co/300x200/F06292/FFFFFF/png?text=Cadeira+Executiva" alt="Cadeira Executiva Premium" class="chair-image mx-auto">
+                    <p class="text-gray-400 mb-6">Sofisticação e conforto para seu escritório, com materiais de alta qualidade.</p>
+                    <div class="text-5xl font-extrabold text-white mb-4">R$ 1000,00</div>
+                    <p class="text-gray-300 mb-8">Revestimento em couro sintético, base cromada e ajuste de altura a gás. Elegância e funcionalidade.</p>
+                    <a href="checkout-cadeiras.html" class="w-full inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transition duration-300 btn-primary">
+                        Comprar Agora
+                    </a>
+                </div>
+
+                <div class="card-plan text-center">
+                    <h3 class="text-3xl font-bold mb-4">Cadeira Gamer X-Pro</h3>
+                    <img src="https://placehold.co/300x200/FF5722/FFFFFF/png?text=Cadeira+Gamer" alt="Cadeira Gamer X-Pro" class="chair-image mx-auto">
+                    <p class="text-gray-400 mb-6">Construída para gamers, oferece imersão e suporte durante longas sessões.</p>
+                    <div class="text-5xl font-extrabold text-white mb-4">R$ 1500,00</div>
+                    <p class="text-gray-300 mb-8">Encosto reclinável 180°, almofadas de pescoço e lombar, e design agressivo. Domine o jogo com conforto.</p>
+                    <a href="checkout-cadeiras.html" class="w-full inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transition duration-300 btn-primary">
+                        Comprar Agora
+                    </a>
+                </div>
+
+                <div class="card-plan text-center">
+                    <h3 class="text-3xl font-bold mb-4">Poltrona Lounge Luxo</h3>
+                    <img src="https://placehold.co/300x200/8BC34A/FFFFFF/png?text=Poltrona+Lounge" alt="Poltrona Lounge Luxo" class="chair-image mx-auto">
+                    <p class="text-gray-400 mb-6">A experiência definitiva em relaxamento e estilo para sua sala.</p>
+                    <div class="text-5xl font-extrabold text-white mb-4">R$ 2000,00</div>
+                    <p class="text-gray-300 mb-8">Revestimento em veludo macio, base giratória e inclinação ajustável. Puro luxo e aconchego.</p>
+                    <a href="checkout-cadeiras.html" class="w-full inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transition duration-300 btn-primary">
+                        Comprar Agora
+                    </a>
+                </div>
+
+                <div class="card-plan text-center">
+                    <h3 class="text-3xl font-bold mb-4">Cadeira Gamer RGB Pro</h3>
+                    <img src="https://placehold.co/300x200/9C27B0/FFFFFF/png?text=Cadeira+RGB" alt="Cadeira Gamer RGB Pro" class="chair-image mx-auto">
+                    <p class="text-gray-400 mb-6">Para quem busca performance e estilo, com iluminação RGB personalizável.</p>
+                    <div class="text-5xl font-extrabold text-white mb-4">R$ 2500,00</div>
+                    <p class="text-gray-300 mb-8">Controle de LED via aplicativo, vibração para jogos e sistema de som integrado. Ilumine sua vitória.</p>
+                    <a href="checkout-cadeiras.html" class="w-full inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transition duration-300 btn-primary">
+                        Comprar Agora
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 md:py-24 bg-gray-800" id="suporte">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12">Compare Nossas Cadeiras</h2>
+            <div class="overflow-x-auto">
+                <table class="comparison-table w-full text-left text-gray-300 rounded-lg overflow-hidden">
+                    <thead class="table-header">
+                        <tr>
+                            <th class="table-cell">Recurso</th>
+                            <th class="table-cell">Cadeira Essencial</th>
+                            <th class="table-cell">Cadeira ErgoMax</th>
+                            <th class="table-cell">Cadeira Executiva Premium</th>
+                            <th class="table-cell">Cadeira Gamer X-Pro</th>
+                            <th class="table-cell">Poltrona Lounge Luxo</th>
+                            <th class="table-cell">Cadeira Gamer RGB Pro</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="table-cell font-semibold text-white">Apoio Lombar</td>
+                            <td class="table-cell">Fixo</td>
+                            <td class="table-cell">Ajustável</td>
+                            <td class="table-cell">Fixo</td>
+                            <td class="table-cell">Almofada Ajustável</td>
+                            <td class="table-cell">Integrado</td>
+                            <td class="table-cell">Almofada Ajustável</td>
+                        </tr>
+                        <tr>
+                            <td class="table-cell font-semibold text-white">Apoio de Braços</td>
+                            <td class="table-cell">Fixo</td>
+                            <td class="table-cell">4D (Ajustável em 4 direções)</td>
+                            <td class="table-cell">Fixo (Acolchoado)</td>
+                            <td class="table-cell">2D (Ajustável em altura)</td>
+                            <td class="table-cell">Fixo (Extra Acolchoado)</td>
+                            <td class="table-cell">3D (Ajustável em 3 direções)</td>
+                        </tr>
+                        <tr>
+                            <td class="table-cell font-semibold text-white">Reclinação do Encosto</td>
+                            <td class="table-cell">90-110°</td>
+                            <td class="table-cell">90-150°</td>
+                            <td class="table-cell">90-120°</td>
+                            <td class="table-cell">90-180°</td>
+                            <td class="table-cell">90-160°</td>
+                            <td class="table-cell">90-180°</td>
+                        </tr>
+                        <tr>
+                            <td class="table-cell font-semibold text-white">Material do Revestimento</td>
+                            <td class="table-cell">Tecido Respirável</td>
+                            <td class="table-cell">Mesh e Tecido</td>
+                            <td class="table-cell">Couro Sintético Premium</td>
+                            <td class="table-cell">PU e Carbono</td>
+                            <td class="table-cell">Veludo e Espuma de Memória</td>
+                            <td class="table-cell">PU e PVC</td>
+                        </tr>
+                        <tr>
+                            <td class="table-cell font-semibold text-white">Base</td>
+                            <td class="table-cell">Nylon</td>
+                            <td class="table-cell">Alumínio Reforçado</td>
+                            <td class="table-cell">Aço Cromado</td>
+                            <td class="table-cell">Aço (Preto Fosco)</td>
+                            <td class="table-cell">Madeira Laminada e Aço</td>
+                            <td class="table-cell">Alumínio Reforçado</td>
+                        </tr>
+                        <tr>
+                            <td class="table-cell font-semibold text-white">Recursos Adicionais</td>
+                            <td class="table-cell"></td>
+                            <td class="table-cell">Ajuste de Altura a Gás Classe 4</td>
+                            <td class="table-cell">Rodízios Silenciosos</td>
+                            <td class="table-cell">Almofadas de Pescoço e Lombar Removíveis</td>
+                            <td class="table-cell">Puff Integrado</td>
+                            <td class="table-cell">Iluminação LED RGB, Vibração Tática</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contato" class="bg-gray-800 py-12 text-gray-400">
+        <div class="container mx-auto px-4 text-center">
+            <div class="flex flex-wrap justify-center gap-x-8 gap-y-4 mb-8 text-lg">
+                <a href="#" class="hover:text-white transition duration-300 rounded-md p-2">Política de Privacidade</a>
+                <a href="#" class="hover:text-white transition duration-300 rounded-md p-2">Termos de Serviço</a>
+                <a href="#" class="hover:text-white transition duration-300 rounded-md p-2">Carreiras</a>
+                <a href="#" class="hover:text-white transition duration-300 rounded-md p-2">Perguntas Frequentes</a>
+            </div>
+            <p class="text-sm">&copy; 2023 Sua Marca de Cadeiras. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            mobileMenuButton.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

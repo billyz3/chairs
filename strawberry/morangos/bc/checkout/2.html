@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>morango de 300</title>
+    <!-- Inclui o Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuração do Tailwind para usar fontes Inter -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'futuristic-blue': '#00BFFF', /* Azul claro para detalhes futuristas */
+                        'dark-gray-bg': '#0d0d0d',
+                        'card-bg': '#1a1a1a',
+                        'border-subtle': 'rgba(255, 255, 255, 0.05)',
+                        'border-futuristic': 'rgba(0, 191, 255, 0.2)',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Inclui a fonte Inter do Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Favicon (opcional, adicione seu próprio ícone) -->
+    <link rel="icon" href="https://placehold.co/32x32/000000/FFFFFF?text=SL" type="image/x-icon">
+    <style>
+        /* Estilos personalizados para o tema escuro e transições */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-gray-bg);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        /* Efeito de hover suave para botões */
+        .btn-primary {
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .btn-primary:hover {
+            background-color: #2c5282; /* Cor mais escura no hover */
+            transform: translateY(-2px); /* Pequeno efeito de levantamento */
+        }
+        /* Estilo para inputs e seleções */
+        .input-field 
+        .checkout-card-futuristic {
+            background-color: var(--card-bg);
+            border-radius: 0.75rem;
+            padding: 2.5rem;
+            border: 1px solid var(--border-futuristic); /* Borda sutil azulada */
+            box-shadow: 0 0 10px rgba(0, 191, 255, 0.1); /* Sutil brilho azulado */
+        }
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        .summary-item.total {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        /* Estilo para o spinner de carregamento */
+        .loading-spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid #ffffff;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        /* Estilos para a caixa de mensagem */
+        .message-box {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #2a2a2a;
+            color: #ffffff;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            display: none;
+            max-width: 90%;
+            text-align: center;
+        }
+        .message-box.success {
+            background-color: #1a4a1a;
+            border: 1px solid #4CAF50;
+        }
+        .message-box.error {
+            background-color: #4a1a1a;
+            border: 1px solid #F44336;
+        }
+        .message-box button {
+            margin-top: 1.5rem;
+            background-color: #4A90E2;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .message-box button:hover {
+            background-color: #357ABD;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Cabeçalho (Header) - Adaptado do site Starlink -->
+    <header class="bg-black bg-opacity-70 fixed top-0 left-0 w-full z-50 shadow-md">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- Logo Starlink -->
+            <a href="index.html" class="text-white text-2xl font-bold rounded-md">
+                <img src="https://www.starlink.com/public-files/starlink_white_logo.webp" alt="" class="h-10 rounded-md">
+            </a>
+
+            <!-- Navegação para Desktop (simplificada) -->
+            <div class="hidden md:flex space-x-6">
+                <a href="index.html" class="text-gray-300 hover:text-white transition duration-300 rounded-md p-2">Visão Geral</a>
+                <a href="service-plans.html" class="text-gray-300 hover:text-white transition duration-300 rounded-md p-2">Planos</a>
+                <a href="index.html#suporte" class="text-gray-300 hover:text-white transition duration-300 rounded-md p-2">Suporte</a>
+                <a href="index.html#contato" class="text-gray-300 hover:text-white transition duration-300 rounded-md p-2">Contato</a>
+                <button class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-full shadow-lg transition duration-300 btn-primary">
+                    Pedir Agora
+                </button>
+            </div>
+
+            <!-- Botão de Menu para Mobile -->
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-white focus:outline-none">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Menu Mobile (oculto por padrão) -->
+        <div id="mobile-menu" class="md:hidden bg-black bg-opacity-90 py-4 hidden rounded-md">
+            <a href="index.html" class="block text-gray-300 hover:text-white px-4 py-2 text-center rounded-md">Visão Geral</a>
+            <a href="service-plans.html" class="block text-gray-300 hover:text-white px-4 py-2 text-center rounded-md">Planos</a>
+            <a href="index.html#suporte" class="block text-gray-300 hover:text-white px-4 py-2 text-center rounded-md">Suporte</a>
+            <a href="index.html#contato" class="block text-gray-300 hover:text-white px-4 py-2 text-center rounded-md">Contato</a>
+            <div class="text-center mt-4">
+                <button class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-full shadow-lg transition duration-300 btn-primary">
+                    Pedir Agora
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Seção Principal de Checkout -->
+    <section class="py-24 md:py-32 bg-black">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-center mb-12">FINALIZAR SEU PEDIDO (R$199/mês)</h1>
+
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Formulário de Informações -->
+                <div class="lg:w-2/3">
+                    <div class="checkout-card-futuristic mb-8">
+                        <h2 class="text-2xl font-bold mb-6">Informações de Envio e Contato</h2>
+                        <form id="orderForm">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="firstName" class="block text-gray-300 text-sm font-bold mb-2">Nome</label>
+                                    <input type="text" id="firstName" name="firstName" class="input-field" placeholder="Seu nome" required>
+                                </div>
+                                <div>
+                                    <label for="lastName" class="block text-gray-300 text-sm font-bold mb-2">Sobrenome</label>
+                                    <input type="text" id="lastName" name="lastName" class="input-field" placeholder="Seu sobrenome" required>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="address" class="block text-gray-300 text-sm font-bold mb-2">Endereço</label>
+                                <input type="text" id="address" name="address" class="input-field" placeholder="Rua, número, complemento" required>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+                                <div>
+                                    <label for="city" class="block text-gray-300 text-sm font-bold mb-2">Cidade</label>
+                                    <input type="text" id="city" name="city" class="input-field" placeholder="Cidade" required>
+                                </div>
+                                <div class="mt-4 md:mt-0">
+                                    <label for="state" class="block text-gray-300 text-sm font-bold mb-2">Estado</label>
+                                    <input type="text" id="state" name="state" class="input-field" placeholder="Estado" required>
+                                </div>
+                                <div class="mt-4 md:mt-0">
+                                    <label for="zipCode" class="block text-gray-300 text-sm font-bold mb-2">CEP</label>
+                                    <input type="text" id="zipCode" name="zipCode" class="input-field" placeholder="00000-000" required>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <label for="phone" class="block text-gray-300 text-sm font-bold mb-2">Telefone</label>
+                                <input type="text" id="phone" name="phone" class="input-field" placeholder="(XX) XXXXX-XXXX" required>
+                            </div>
+                            <div>
+                                <label for="email" class="block text-gray-300 text-sm font-bold mb-2">Email</label>
+                                <input type="email" id="email" name="email" class="input-field" placeholder="seu.email@example.com" required>
+                            </div>
+
+                            <!-- Campos ocultos para PerfectPay (exemplo de como você passaria dados do produto) -->
+                            <input type="hidden" name="order_reference" id="orderReference" value="">
+                        </form>
+                    </div>
+
+                    <!-- Informações de Pagamento - Agora via PerfectPay (sem campos de cartão aqui) -->
+                    <div class="checkout-card-futuristic">
+                        <h2 class="text-2xl font-bold mb-6">Pagamento Seguro via PerfectPay</h2>
+                        <p class="text-gray-300 mb-4">Ao clicar em "Finalizar Compra", você será redirecionado para a página de pagamento segura da PerfectPay para inserir os detalhes do seu cartão ou escolher outra forma de pagamento.</p>
+                        <p class="text-gray-400 text-sm">Seu pedido será confirmado após a conclusão do pagamento na PerfectPay.</p>
+                    </div>
+                </div>
+
+                <!-- Resumo do Pedido -->
+                <div class="lg:w-1/3">
+                    <div class="checkout-card-futuristic sticky top-24">
+                        <h2 class="text-2xl font-bold mb-6">Resumo do Pedido</h2>
+                        <div class="product-summary mb-6">
+                            <h3 class="text-xl font-semibold mb-4 text-gray-200">Seu Plano Starlink (Residencial)</h3>
+                            <div class="flex items-center mb-4">
+                                <img src="/perfectpay_site_integration/imgs/movel.png" alt="" class="w-20 h-20 object-contain rounded-md mr-4">
+                                <div>
+                                    <p class="text-lg font-semibold text-white">Kit Starlink Residencial</p>
+                                    <p class="text-gray-400 text-sm">Equipamento</p>
+                                </div>
+                            </div>
+                            <div class="summary-item">
+                                <span class="text-gray-300">Mensalidade:</span>
+                                <span class="font-semibold text-white">R$ 199,00/mês</span>
+                            </div>
+                        </div>
+
+                        <div class="order-details">
+                            <h3 class="text-xl font-semibold mb-4 text-gray-200">Detalhes de Custo</h3>
+                            <div class="summary-item">
+                                <span class="text-gray-300">Equipamento Starlink:</span>
+                                <span class="font-semibold text-white">Gratuito</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="text-gray-300">Mensalidade:</span>
+                                <span class="font-semibold text-green-100">R$ 199,00</span>
+                            </div>
+                            <div class="summary-item total">
+                                <span class="text-white">TOTAL DO PEDIDO:</span>
+                                <span class="text-green-700">R$ 199,00</span>
+                            </div>
+                        </div>
+
+                        <button id="placeOrderBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full text-lg shadow-xl transition duration-300 btn-primary mt-8 flex items-center justify-center">
+                            <span id="placeOrderBtnText">FINALIZAR COMPRA</span>
+                            <div id="placeOrderLoadingSpinner" class="loading-spinner ml-3 hidden"></div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Caixa de Mensagem Customizada -->
+    <div id="customMessageBox" class="message-box">
+        <p id="messageBoxText" class="text-lg"></p>
+        <button onclick="document.getElementById('customMessageBox').style.display = 'none';" class="bg-blue-600 hover:bg-blue-700">OK</button>
+    </div>
+
+    <!-- Rodapé (Footer) - Adaptado do site Starlink -->
+    <footer id="contato" class="bg-gray-800 py-12 text-gray-400">
+        <div class="container mx-auto px-4 text-center">
+            <div class="flex flex-wrap justify-center gap-x-8 gap-y-4 mb-8 text-lg">
+                <a href="legal-documents.html" class="hover:text-white transition duration-300 rounded-md p-2">Política de Privacidade</a>
+                <a href="legal-documents.html" class="hover:text-white transition duration-300 rounded-md p-2">Termos de Serviço</a>
+                <a href="#" class="hover:text-white transition duration-300 rounded-md p-2">Carreiras</a>
+                <a href="#" class="hover:text-white transition duration-300 rounded-md p-2">Perguntas Frequentes</a>
+            </div>
+            <p class="text-sm">&copy; 2025 Starlink. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Script JavaScript para o menu mobile e funcionalidade do checkout -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Lógica para o menu mobile
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            mobileMenuButton.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // Lógica para o checkout e integração com PerfectPay via Webhook
+            const placeOrderBtn = document.getElementById('placeOrderBtn');
+            const placeOrderBtnText = document.getElementById('placeOrderBtnText');
+            const placeOrderLoadingSpinner = document.getElementById('placeOrderLoadingSpinner');
+            const customMessageBox = document.getElementById('customMessageBox');
+            const messageBoxText = document.getElementById('messageBoxText');
+            const orderForm = document.getElementById('orderForm');
+            const orderReferenceField = document.getElementById('orderReference');
+
+            // --- CONFIGURAÇÃO PERFECTPAY (AJUSTE ESTES VALORES!) ---
+            // 1. PERFECTPAY_CHECKOUT_URL:
+            //    Este é o URL para onde o navegador do cliente será redirecionado para finalizar o pagamento.
+            //    Consulte a documentação oficial da PerfectPay ou seu painel de vendedor para o URL exato.
+            //    O valor 'https://checkout.perfectpay.com.br/v2/checkout' é um exemplo comum.
+            const PERFECTPAY_CHECKOUT_URL = 'https://checkout.perfectpay.com.br/v2/checkout'; // <--- SUBSTITUA AQUI SE NECESSÁRIO!
+
+            // 2. PERFECTPAY_PRODUCT_ID:
+            //    Este é o ID único do produto que você configurou no seu painel de vendedor da PerfectPay.
+            //    Você DEVE obter este ID no painel da PerfectPay para o produto QUE ESTÁ SENDO VENDIDO NESTA PÁGINA (R$199).
+            const PERFECTPAY_PRODUCT_ID = 'SEU_ID_PRODUTO_PERFECTPAY_315'; // <--- SUBSTITUA AQUI COM O ID REAL DO PRODUTO DE R$315!
+
+            // Função para gerar um ID de pedido único no frontend
+            function generateOrderId() {
+                return 'ORDER_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+            }
+
+            // Função para exibir a caixa de mensagem personalizada
+            function showCustomMessageBox(message, type = 'info') {
+                messageBoxText.textContent = message;
+                customMessageBox.classList.remove('success', 'error');
+                customMessageBox.classList.add(type);
+                customMessageBox.style.display = 'block';
+            }
+
+            // Função para validar campos
+            function validateForm() {
+                const requiredFields = orderForm.querySelectorAll('input[required]');
+                let isValid = true;
+
+                requiredFields.forEach(field => {
+                    if (field.value.trim() === '') {
+                        isValid = false;
+                        field.style.borderColor = '#F44336'; // Borda vermelha para campos vazios
+                    } else {
+                        field.style.borderColor = '#4a4a4a'; // Volta ao normal
+                    }
+                });
+
+                return isValid;
+            }
+
+            placeOrderBtn.addEventListener('click', async function(event) {
+                event.preventDefault(); // Impede o envio padrão do formulário
+
+                // Resetar mensagens anteriores e estilos
+                customMessageBox.style.display = 'none';
+
+                if (!validateForm()) {
+                    showCustomMessageBox('Por favor, preencha todos os campos obrigatórios de envio e contato.', 'error');
+                    return;
+                }
+
+                // Gerar um ID de pedido único e atribuí-lo ao campo oculto
+                orderReferenceField.value = generateOrderId();
+
+                // Simular estado de carregamento
+                placeOrderBtnText.textContent = 'Redirecionando...';
+                placeOrderLoadingSpinner.classList.remove('hidden');
+                placeOrderBtn.disabled = true;
+
+                // --- PREPARAR E ENVIAR DADOS PARA PERFECTPAY ---
+                // 1. Coletar os dados do formulário
+                const formData = new FormData(orderForm);
+                const data = {};
+                formData.forEach((value, key) => { data[key] = value; });
+
+                // 2. Criar um formulário dinâmico para submissão POST para a PerfectPay
+                const tempForm = document.createElement('form');
+                tempForm.method = 'POST';
+                tempForm.action = 'https://go.perfectpay.com.br/PPU38CPTCKI'; // <--- O LINK DA PERFECTPAY FOI INSERIDO AQUI!
+                tempForm.target = '_self'; // Abre na mesma janela
+
+                // Adicionar todos os dados do formulário original como campos ocultos
+                for (const key in data) {
+                    const hiddenField = document.createElement('input');
+                    hiddenField.type = 'hidden';
+                    hiddenField.name = key;
+                    hiddenField.value = data[key];
+                    tempForm.appendChild(hiddenField);
+                }
+
+                // Adicionar campos específicos da PerfectPay (conforme documentação deles)
+                // Estes são exemplos comuns, verifique os nomes exatos na PerfectPay!
+                
+                // ID do Produto (MANDATÓRIO)
+                const productIdField = document.createElement('input');
+                productIdField.type = 'hidden';
+                productIdField.name = 'product_id'; // Nome do campo esperado pela PerfectPay
+                productIdField.value = PERFECTPAY_PRODUCT_ID; // Seu ID de produto da PerfectPay (Já configurado acima)
+                tempForm.appendChild(productIdField);
+
+                // Valor total do pedido (MANDATÓRIO)
+                // Certifique-se de que este valor está correto e no formato esperado pela PerfectPay (ex: "2185.00")
+                const amountField = document.createElement('input');
+                amountField.type = 'hidden';
+                amountField.name = 'amount'; // Nome do campo esperado pela PerfectPay
+                amountField.value = '315.00'; // <--- VALOR TOTAL PARA O PRODUTO DE R$315.00 - VERIFIQUE SE ESTÁ CORRETO!
+                tempForm.appendChild(amountField);
+
+                // URL de retorno (MANDATÓRIO): Para onde o cliente volta após o pagamento na PerfectPay.
+                // Este URL deve ser o da sua página confirmacao-perfectpay.html hospedada (ex: https://seusite.com/confirmacao-perfectpay.html)
+                const returnUrlField = document.createElement('input');
+                returnUrlField.type = 'hidden';
+                returnUrlField.name = 'return_url'; // Nome do campo esperado pela PerfectPay
+                returnUrlField.value = window.location.origin + '/confirmacao-perfectpay.html'; // <--- AJUSTE O NOME DO ARQUIVO SE FOR DIFERENTE!
+                tempForm.appendChild(returnUrlField);
+
+                // URL do webhook (MANDATÓRIO): Para onde a PerfectPay envia a notificação para seu backend.
+                // ESTE É O URL PÚBLICO DO SEU BACKEND FLASK (ex: https://abcdef12345.ngrok.io/api/perfectpay-webhook)
+                // Você obterá este URL após rodar o Ngrok e seu backend.
+                const webhookUrlField = document.createElement('input');
+                webhookUrlField.type = 'hidden';
+                webhookUrlField.name = 'webhook_url'; // Nome do campo esperado pela PerfectPay
+                webhookUrlField.value = 'https://seubackend.com/api/perfectpay-webhook'; // <--- SUBSTITUA AQUI COM O SEU URL REAL DO BACKEND!
+                tempForm.appendChild(webhookUrlField);
+
+                // Adicionar o formulário temporário ao corpo do documento e submetê-lo
+                document.body.appendChild(tempForm);
+                tempForm.submit(); // Redireciona o usuário para a PerfectPay
+
+                // Não há mensagem de sucesso/erro imediata aqui, pois o usuário será redirecionado.
+                // A confirmação real virá via webhook para o backend.
+            });
+        });
+    </script>
+</body>
+</html>
